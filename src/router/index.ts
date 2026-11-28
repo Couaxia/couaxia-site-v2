@@ -31,6 +31,18 @@ import AdminView from "../views/Admin.vue";
 
 import TwitchView from "../views/Twitch.vue";
 
+
+/* =========================================================
+   ÉVÉNEMENTS
+========================================================= */
+
+const EventsView = () =>
+    import("../views/Events.vue");
+
+const EventDetailView = () =>
+    import("../views/EventDetail.vue");
+
+
 /* =========================================================
    PAGE 404
 ========================================================= */
@@ -97,6 +109,36 @@ const routes = [
 
         component:
             PollsView
+    },
+
+
+    /* =====================================================
+       ÉVÉNEMENTS - LISTE PUBLIQUE
+    ====================================================== */
+
+    {
+        path: "/evenements",
+
+        name: "events",
+
+        component:
+            EventsView
+    },
+
+
+    /* =====================================================
+       ÉVÉNEMENTS - FICHE DÉTAILLÉE
+    ====================================================== */
+
+    {
+        path: "/evenements/:slug",
+
+        name: "event-detail",
+
+        component:
+            EventDetailView,
+
+        props: true
     },
 
 

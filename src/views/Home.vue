@@ -5,6 +5,9 @@ import "../assets/styles/pages/home.css";
 import TwitchSection
     from "../components/twitch/Section.vue";
 
+import FeaturedEvent
+    from "../components/home/FeaturedEvent.vue";
+
 
 /* =========================================================
    MASCOT TIMER
@@ -649,6 +652,13 @@ const accountMessages = [
                 </div>
 
             </section>
+
+
+            <!-- =================================================
+                 ÉVÉNEMENT À LA UNE
+            ================================================== -->
+
+            <FeaturedEvent />
 
 
             <!-- =================================================

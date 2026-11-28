@@ -1162,6 +1162,25 @@ onBeforeUnmount(
 
 
 
+                <!-- ÉVÉNEMENTS -->
+
+                <RouterLink
+                    to="/evenements"
+                    class="app-header__link"
+                >
+                    <span
+                        class="app-header__link-icon"
+                        aria-hidden="true"
+                    >
+                        🎉
+                    </span>
+
+                    <span class="app-header__link-label">
+                        Événements
+                    </span>
+                </RouterLink>
+
+
                 <!-- HISTORY -->
 
                 <RouterLink

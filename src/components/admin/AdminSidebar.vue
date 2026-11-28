@@ -9,6 +9,7 @@ export type AdminTab =
     | "dashboard"
     | "polls"
     | "games"
+    | "events"
     | "suggestions"
     | "users"
     | "artworks"
@@ -60,6 +61,11 @@ const items: AdminSidebarItem[] = [
         id: "games",
         label: "Jeux",
         icon: "🎮"
+    },
+    {
+        id: "events",
+        label: "Événements",
+        icon: "🗓️"
     },
     {
         id: "suggestions",

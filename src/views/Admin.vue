@@ -15,6 +15,7 @@ import {
 import "../assets/styles/pages/admin.css";
 import AppLoader from "../components/ui/AppLoader.vue";
 
+
 const loadingTab = ref(false);
 
 /* =========================================================
@@ -46,6 +47,7 @@ import AdminDashboard from
 import AdminPolls from
     "../components/admin/AdminPolls.vue";
 
+import AdminEvents from "../components/admin/AdminEvents.vue";    
 
 import AdminGames from
     "../components/admin/AdminGames.vue";
@@ -86,6 +88,7 @@ type AdminTab =
     | "dashboard"
     | "polls"
     | "games"
+    | "events"
     | "suggestions"
     | "users"
     | "artworks"
@@ -195,6 +198,20 @@ const tabs:
 
             description:
                 "Gère ta bibliothèque de jeux et les jeux disponibles dans les sondages."
+        },
+
+        {
+            id:
+                "events",
+
+            label:
+                "Événements",
+
+            icon:
+                "📅",
+
+            description:
+                "Crée et gère les événements de la communauté."
         },
 
         {
@@ -865,6 +882,12 @@ onMounted(
                         v-else-if="activeTab === 'games'"
                     />
 
+                     <!-- ÉVÉNEMENTS -->
+
+                    <AdminEvents
+                        v-else-if="activeTab === 'events'"
+                    />
+                
                     <!-- SUGGESTIONS -->
 
                     <AdminSuggestions
