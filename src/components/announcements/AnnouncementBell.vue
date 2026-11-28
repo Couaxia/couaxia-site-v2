@@ -911,6 +911,74 @@ async function markAsRead(announcement: Announcement) {
 }
 
 /* =========================================================
+   MARK ALL NOTIFICATIONS AS READ
+========================================================= */
+
+const markingAllAsRead = ref(false);
+
+async function markAllAsRead(): Promise<void> {
+    if (markingAllAsRead.value) return;
+
+    const unreadIds = unreadAnnouncements.value.map(item => item.id);
+    const hasUnreadBadges = badgeNotifications.value.some(item => !item.read);
+    if (unreadIds.length === 0 && !hasUnreadBadges) return;
+
+    markingAllAsRead.value = true;
+    const previousReadIds = new Set(readAnnouncementIds.value);
+
+    try {
+        if (unreadIds.length > 0) {
+            readAnnouncementIds.value = new Set([
+                ...readAnnouncementIds.value,
+                ...unreadIds
+            ]);
+
+            if (currentUserId.value && !supabaseRestricted.value) {
+                const rows = unreadIds.map(announcementId => ({
+                    user_id: currentUserId.value as string,
+                    announcement_id: announcementId
+                }));
+
+                const { error } = await supabase
+                    .from("announcement_reads")
+                    .upsert(rows, {
+                        onConflict: "user_id,announcement_id",
+                        ignoreDuplicates: true
+                    });
+
+                if (error) throw error;
+            } else {
+                saveAnonymousReadState();
+            }
+        }
+
+        if (hasUnreadBadges) {
+            badgeNotifications.value = badgeNotifications.value.map(item =>
+                item.read ? item : { ...item, read: true }
+            );
+            saveBadgeNotifications();
+        }
+    } catch (error) {
+        if (isSupabaseRestrictionError(error)) {
+            setSupabaseRestricted(error);
+            saveAnonymousReadState();
+            if (hasUnreadBadges) {
+                badgeNotifications.value = badgeNotifications.value.map(item => ({
+                    ...item,
+                    read: true
+                }));
+                saveBadgeNotifications();
+            }
+        } else {
+            readAnnouncementIds.value = previousReadIds;
+            console.error("Erreur lors du marquage de toutes les notifications :", error);
+        }
+    } finally {
+        markingAllAsRead.value = false;
+    }
+}
+
+/* =========================================================
 
    AUTH LISTENER
 
@@ -2194,9 +2262,26 @@ onBeforeUnmount(
                         class="announcement-bell__list"
 
                     >
-                        <!-- Gestion des notifications de succès (sans modifier les annonces) -->
-                        <div v-if="badgeNotifications.some(item => item.read)" class="announcement-bell__badge-toolbar">
-                            <button type="button" class="announcement-bell__read-button" @click="clearReadBadgeNotifications">
+                        <!-- Actions groupées en haut des notifications -->
+                        <div
+                            v-if="notificationCount > 0 || badgeNotifications.some(item => item.read)"
+                            class="announcement-bell__actions-toolbar"
+                        >
+                            <button
+                                v-if="notificationCount > 0"
+                                type="button"
+                                class="announcement-bell__read-button"
+                                :disabled="markingAllAsRead"
+                                @click="markAllAsRead"
+                            >
+                                {{ markingAllAsRead ? "Enregistrement..." : "✓ Tout marquer comme lu" }}
+                            </button>
+                            <button
+                                v-if="badgeNotifications.some(item => item.read)"
+                                type="button"
+                                class="announcement-bell__read-button"
+                                @click="clearReadBadgeNotifications"
+                            >
                                 🗑️ Effacer les succès lus
                             </button>
                         </div>
@@ -4567,7 +4652,24 @@ onBeforeUnmount(
 
 <style scoped>
 /* Commandes propres aux notifications de succès */
-.announcement-bell__badge-toolbar { display: flex; justify-content: flex-end; padding: 4px 4px 10px; }
+.announcement-bell__actions-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 4px 12px;
+    box-sizing: border-box;
+}
+.announcement-bell__actions-toolbar .announcement-bell__read-button {
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 12px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.35;
+}
 .announcement-bell__badge-delete { cursor: pointer; border: 1px solid rgba(245, 110, 185, .28); border-radius: 10px; padding: 8px 11px; background: rgba(115, 28, 105, .16); color: #f3b4da; font: inherit; font-size: 12px; font-weight: 700; }
 .announcement-bell__badge-delete:hover { border-color: #f35db7; background: rgba(195, 38, 131, .24); color: #fff; }
 </style>
