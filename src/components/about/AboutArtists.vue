@@ -154,8 +154,7 @@ const artists:
              * lorsque tu l'auras.
              */
 
-            avatar:
-                null,
+            avatar: "https://ik.imagekit.io/couaxia/artworks/forme-3/Live2DShowcaseCouaxia.gif",
 
             links: [
                 {
@@ -172,6 +171,13 @@ const artists:
 
                     url:
                         "https://x.com/Sophielpaka"
+                },
+                {
+                    label:
+                        "Youtube",
+
+                    url:
+                        "https://www.youtube.com/watch?v=uWIXLk6oN24"
                 }
             ]
         }
