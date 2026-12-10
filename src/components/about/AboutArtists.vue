@@ -64,7 +64,7 @@ const artists:
                 "La personne derrière la conception et le design original du modèle de Couaxia.",
 
             avatar:
-                "https://ik.imagekit.io/couaxia/artworks/forme-3/REF_SHEET.png?updatedAt=1788685705480",
+                "https://ik.imagekit.io/couaxia/artworks/forme-3/REF-SHEET.webp?updatedAt=1795219566811",
 
             links: [
                 {

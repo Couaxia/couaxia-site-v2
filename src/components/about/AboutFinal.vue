@@ -5,7 +5,7 @@
 ========================================================= */
 
 const finalImage =
-    "https://ik.imagekit.io/couaxia/artworks/forme-2/Jack_O_Lantern_Violet-background.png?updatedAt=1788686093360";
+    "https://ik.imagekit.io/couaxia/artworks/forme-2/Jack_O_Lantern_Violet-background.webp?updatedAt=1795213844216";
 
 
 /* =========================================================

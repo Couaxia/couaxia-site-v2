@@ -180,7 +180,7 @@ const references:
                 "Vue complète, visage, dos, mains et principaux détails du personnage.",
 
             image:
-                "https://ik.imagekit.io/couaxia/artworks/forme-3/REF_SHEET.png?updatedAt=1788685705480",
+                "https://ik.imagekit.io/couaxia/artworks/forme-3/REF-SHEET.webp?updatedAt=1795219566811",
 
             alt:
                 "Reference sheet complète de Couaxia",
@@ -212,7 +212,7 @@ const references:
                 "Variante de coiffure, manches et éléments vestimentaires.",
 
             image:
-                "https://ik.imagekit.io/couaxia/artworks/forme-3/Commission_for_couaxia_2nd_outfit.png?updatedAt=1788685704761",
+                "https://ik.imagekit.io/couaxia/artworks/forme-3/Commission_for_couaxia_2nd_outfit.webp?updatedAt=1795219690931",
 
             alt:
                 "Seconde tenue de Couaxia",
@@ -241,7 +241,7 @@ const references:
                 "Morphologie, marques corporelles, tentacules et tatouages.",
 
             image:
-                "https://ik.imagekit.io/couaxia/artworks/forme-3/commission_for_couaxia_tattoo_ref.png?updatedAt=1788685705198",
+                "https://ik.imagekit.io/couaxia/artworks/forme-3/commission_for_couaxia_tattoo.webp?updatedAt=1795219758845",
 
             alt:
                 "Référence du corps et des tatouages de Couaxia",

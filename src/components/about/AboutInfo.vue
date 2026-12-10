@@ -192,13 +192,13 @@ const informations: InfoCard[] = [
 
         title: "Taille",
 
-        value: "1,60 m",
+        value: "1,75 m",
 
         messages: [
-            "1,60 m ! Parfaitement à la bonne hauteur !",
+            "1,75 m ! Parfaitement à la bonne hauteur !",
             "Petite ? Moi ? Absolument pas ! 😤",
             "Ce qui compte, c'est la taille des tentacules ! 🐙",
-            "Je fais 1,60 m... sans compter toute mon énergie !"
+            "Je fais 1,75 m... sans compter toute mon énergie !"
         ]
     },
 
@@ -345,7 +345,7 @@ const informations: InfoCard[] = [
         >
 
             <img
-                src="https://ik.imagekit.io/couaxia/artworks/forme-3/Couaxia's_Chibi.png?updatedAt=1788685705555"
+                src="https://ik.imagekit.io/couaxia/artworks/stream/commission_for_couaxia.webp?updatedAt=1795219117375"
                 alt=""
                 class="about-info__banner-image"
                 aria-hidden="true"
