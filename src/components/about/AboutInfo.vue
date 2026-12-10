@@ -345,7 +345,7 @@ const informations: InfoCard[] = [
         >
 
             <img
-                src="https://ik.imagekit.io/couaxia/artworks/stream/commission_for_couaxia.webp?updatedAt=1795219117375"
+                src="1500x500.webp"
                 alt=""
                 class="about-info__banner-image"
                 aria-hidden="true"
