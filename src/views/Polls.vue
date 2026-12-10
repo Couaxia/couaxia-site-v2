@@ -866,13 +866,14 @@ onMounted(
   border-radius:
     34px;
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(109, 0, 163, 0.13),
-      var(--surface-background),
-      rgba(34, 242, 239, 0.055)
-    );
+  /* Bannière personnelle derrière le titre et la description. */
+  background-image:
+    linear-gradient(90deg, rgba(14, 5, 28, 0.76), rgba(22, 7, 37, 0.48), rgba(14, 5, 28, 0.76)),
+    url("https://ik.imagekit.io/couaxia/artworks/forme-3/Sketch_page_low.webp?updatedAt=1795218218725");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  background-color: #160b25;
 
   box-shadow:
     var(--shadow-primary);

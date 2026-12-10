@@ -763,19 +763,15 @@ onMounted(loadEvents);
     align-items: center;
     min-height: 360px;
     padding: 85px 24px 70px;
-    border-bottom: 1px solid rgba(230, 144, 238, 0.13);
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(124, 42, 161, 0.24),
-            transparent 70%
-        ),
-        linear-gradient(
-            135deg,
-            #241033,
-            #110a20 65%,
-            #1c0b2d
-        );
+    border-bottom: none;
+    /* Bannière personnelle derrière le titre et la description. */
+    background-image:
+        linear-gradient(90deg, rgba(17, 7, 32, 0.78), rgba(26, 8, 41, 0.46), rgba(17, 7, 32, 0.78)),
+        url("https://ik.imagekit.io/couaxia/artworks/forme-3/0.webp?updatedAt=1795217166583");
+    background-position: center 20%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #170c29;
 }
 
 .events-hero__glow {
