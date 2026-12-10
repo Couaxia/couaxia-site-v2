@@ -3,6 +3,7 @@
 import {
     computed,
     onMounted,
+    onBeforeUnmount,
     ref
 } from "vue";
 
@@ -315,10 +316,89 @@ function openEvent(event: CouaxiaEvent) {
 }
 
 /* =========================================================
-   MOUNT
+   MASCOT - EVENTS MESSAGES
 ========================================================= */
 
-onMounted(loadEvents);
+const eventsMascotMessages = [
+    "Bienvenue dans les aventures de Couaxia ! 🐙💜",
+    "Pssst ! Viens découvrir tous nos souvenirs ! 📸",
+    "Un événement approche ? Prépare tes tentacules ! 🎉",
+    "Chaque aventure mérite un souvenir... même les plus chaotiques !",
+    "Les POUP font partie de chaque aventure ! Oui, toi aussi ! 💜",
+    "J'ai rangé tous les souvenirs ici ! Enfin... presque tous. 👀",
+    "Des concours, des collaborations et plein de surprises ! ✨",
+    "Tu viens fouiller dans mes souvenirs ? Je te surveille ! 👀",
+    "Attention ! Certains souvenirs peuvent provoquer une crise de nostalgie !",
+    "Regarde tout ce qu'on a vécu ensemble ! Ça mérite bien un câlin de kraken ! 🐙"
+];
+
+let lastMascotMessage = "";
+
+/* =========================================================
+   MASCOT HOVER - SAME SYSTEM AS HISTORY GALLERY
+========================================================= */
+
+let mascotHoverTimer: number | null = null;
+
+function stopMascotHover() {
+    if (mascotHoverTimer !== null) {
+        window.clearTimeout(mascotHoverTimer);
+        mascotHoverTimer = null;
+    }
+}
+
+function startMascotHover(messages: string[]) {
+    stopMascotHover();
+
+    mascotHoverTimer = window.setTimeout(() => {
+        const available = messages.filter(
+            message => message !== lastMascotMessage
+        );
+        const choices = available.length ? available : messages;
+        const message = choices[Math.floor(Math.random() * choices.length)] ?? "";
+
+        if (message) {
+            lastMascotMessage = message;
+            window.dispatchEvent(
+                new CustomEvent("couaxia-mascot-message", {
+                    detail: { message }
+                })
+            );
+        }
+
+        mascotHoverTimer = null;
+    }, 350);
+}
+
+function speakAboutEvent(event: CouaxiaEvent) {
+    startMascotHover([
+        `Oh, ${event.title} ! Ça me rappelle de bons souvenirs ! 🐙`,
+        `Tu veux en savoir plus sur ${event.title} ? 👀`,
+        `Cet événement mérite bien un petit coup d'œil ! 💜`,
+        `Une aventure de plus à partager avec les POUP ! ✨`,
+        `Clique sur Découvrir l'événement pour voir la suite ! 📸`
+    ]);
+}
+
+function speakAboutCategory(label: string) {
+    startMascotHover([
+        `Tu explores la catégorie ${label} ? 👀`,
+        `Voyons ce qu'on trouve dans ${label} ! 🐙`,
+        `J'espère que tu vas trouver de jolis souvenirs ! 💜`
+    ]);
+}
+
+/* =========================================================
+   MOUNT / UNMOUNT
+========================================================= */
+
+onMounted(() => {
+    void loadEvents();
+});
+
+onBeforeUnmount(() => {
+    stopMascotHover();
+});
 </script>
 
 <template>
@@ -328,7 +408,14 @@ onMounted(loadEvents);
              HERO
         ================================================== -->
 
-        <header class="events-hero">
+        <header
+            class="events-hero"
+            tabindex="0"
+            @mouseenter="startMascotHover(eventsMascotMessages)"
+            @mouseleave="stopMascotHover"
+            @focus="startMascotHover(eventsMascotMessages)"
+            @blur="stopMascotHover"
+        >
 
             <div class="events-hero__glow"></div>
 
@@ -357,6 +444,8 @@ onMounted(loadEvents);
                     <span>✦</span>
                     <span>✨</span>
                 </div>
+
+
 
             </div>
 
@@ -528,6 +617,10 @@ onMounted(loadEvents);
                         <button
                             v-for="category in categories"
                             :key="category.value"
+                            @mouseenter="speakAboutCategory(category.label)"
+                            @mouseleave="stopMascotHover"
+                            @focus="speakAboutCategory(category.label)"
+                            @blur="stopMascotHover"
                             type="button"
                             :class="{
                                 'is-active':
@@ -620,6 +713,11 @@ onMounted(loadEvents);
                             v-for="event in group.events"
                             :key="event.id"
                             class="event-card"
+                            tabindex="0"
+                            @mouseenter="speakAboutEvent(event)"
+                            @mouseleave="stopMascotHover"
+                            @focus="speakAboutEvent(event)"
+                            @blur="stopMascotHover"
                         >
 
                             <!-- COVER -->
