@@ -243,6 +243,7 @@ let loadVersion = 0;
 async function loadEvent() {
     const version = ++loadVersion;
 
+    stopMascotHover();
     loading.value = true;
     errorMessage.value = "";
     event.value = null;
@@ -302,6 +303,7 @@ function openLightbox(index: number) {
         return;
     }
 
+    stopMascotHover();
     lightboxIndex.value = index;
 }
 
@@ -355,6 +357,108 @@ function handleKeydown(keyboardEvent: KeyboardEvent) {
 }
 
 /* =========================================================
+   MASCOT - HOVER MESSAGES
+   Même fonctionnement que la galerie du lore
+========================================================= */
+
+let mascotHoverTimer: number | null = null;
+let lastMascotMessage = "";
+
+function stopMascotHover() {
+    if (mascotHoverTimer !== null) {
+        window.clearTimeout(mascotHoverTimer);
+        mascotHoverTimer = null;
+    }
+}
+
+function getRandomMascotMessage(messages: string[]): string {
+    const available = messages.filter(message => message !== lastMascotMessage);
+    const choices = available.length ? available : messages;
+    const message = choices[Math.floor(Math.random() * choices.length)] ?? "";
+    lastMascotMessage = message;
+    return message;
+}
+
+function sendMascotMessage(message: string) {
+    if (!message.trim()) return;
+
+    window.dispatchEvent(
+        new CustomEvent("couaxia-mascot-message", {
+            detail: { message, expression: "talking", duration: 6500 }
+        })
+    );
+}
+
+function startMascotHover(messages: string[]) {
+    stopMascotHover();
+    if (!messages.length) return;
+
+    mascotHoverTimer = window.setTimeout(() => {
+        sendMascotMessage(getRandomMascotMessage(messages));
+        mascotHoverTimer = null;
+    }, 350);
+}
+
+const heroMascotMessages = computed(() => {
+    const title = event.value?.title ?? "cet événement";
+    return [
+        `Bienvenue dans les coulisses de ${title} ! 🐙💜`,
+        `Tu veux en savoir plus sur ${title} ? Tu es au bon endroit !`,
+        `Une aventure de plus à raconter aux POUP ! ✨`,
+        `Regarde comme cette aventure est mémorable ! 👀`,
+        `Chaque événement a sa petite histoire... et celui-ci aussi !`
+    ];
+});
+
+const coverMascotMessages = computed(() => [
+    `Voici l'affiche de ${event.value?.title ?? "l'événement"} ! 📸`,
+    "Tu trouves cette affiche jolie ? Moi, oui ! 💜",
+    "Une belle affiche pour une belle aventure ! ✨"
+]);
+
+const categoryMascotMessages = computed(() => [
+    `${categoryIcon.value} Cet événement est dans la catégorie ${categoryLabel.value}.`,
+    `Un peu de ${categoryLabel.value.toLowerCase()} dans mes aventures ! 🐙`,
+    "Tu explores les différentes aventures de Couaxia ? 👀"
+]);
+
+const resultMascotMessages = computed(() => [
+    `Les résultats de ${event.value?.title ?? "cet événement"} sont juste ici ! 🏆`,
+    "Alors, qu'est-ce que tu penses de ce résultat ? 👀",
+    "Chaque participation est déjà une aventure ! 💜"
+]);
+
+const linkMascotMessages = [
+    "Tu veux retrouver les liens de cette aventure ? 🔗",
+    "Attention, ces liens t'emmènent vers d'autres horizons ! 🚀",
+    "Tout ce qu'il faut pour découvrir l'événement ! ✨"
+];
+
+const galleryMascotMessages = computed(() => [
+    `Les souvenirs de ${event.value?.title ?? "cette aventure"} ! 📸`,
+    "Des images qui valent mille tentacules ! 🐙",
+    "Tu viens feuilleter notre album de souvenirs ? 💜",
+    "Attention, nostalgie en approche ! ✨"
+]);
+
+function getImageMascotMessages(index: number): string[] {
+    const image = sortedImages.value[index];
+    return [
+        image?.caption ? `Ce souvenir : ${image.caption} 📸` : `Souvenir numéro ${index + 1} ! 📸`,
+        `Un petit instant immortalisé pendant ${event.value?.title ?? "notre aventure"} !`,
+        "Tu veux voir cette image en grand ? Clique dessus ! 👀",
+        "J'adore revoir nos souvenirs avec les POUP ! 💜"
+    ];
+}
+
+const personalMascotMessages = computed(() => [
+    "Oh, tu lis mon petit mot ? Ça me touche ! 💜",
+    `Voici ce que je voulais partager à propos de ${event.value?.title ?? "cet événement"}.`,
+    "Ce message vient tout droit de mes petits tentacules ! 🐙",
+    "Merci de faire partie de cette aventure avec moi ! ✨"
+]);
+
+/* =========================================================
    LIFECYCLE
 ========================================================= */
 
@@ -364,6 +468,7 @@ onMounted(() => {
 
 onUnmounted(() => {
     loadVersion++;
+    stopMascotHover();
     window.removeEventListener("keydown", handleKeydown);
     document.body.style.overflow = "";
 });
@@ -470,7 +575,10 @@ watch(
                  HERO
             ============================================== -->
 
-            <header class="detail-hero">
+            <header class="detail-hero"
+                @mouseenter="startMascotHover(heroMascotMessages)"
+                @mouseleave="stopMascotHover"
+            >
 
                 <div class="detail-hero__inner">
 
@@ -485,7 +593,10 @@ watch(
 
                         <!-- COVER -->
 
-                        <div class="detail-cover">
+                        <div class="detail-cover"
+                                @mouseenter.stop="startMascotHover(coverMascotMessages)"
+                                @mouseleave.stop="stopMascotHover"
+                            >
 
                             <img
                                 v-if="event.cover_image"
@@ -513,7 +624,10 @@ watch(
 
                             <div class="detail-badges">
 
-                                <span class="detail-category">
+                                <span class="detail-category"
+                                    @mouseenter.stop="startMascotHover(categoryMascotMessages)"
+                                    @mouseleave.stop="stopMascotHover"
+                                >
                                     {{ categoryIcon }}
                                     {{ categoryLabel }}
                                 </span>
@@ -613,7 +727,10 @@ watch(
                         <h2>Les résultats</h2>
                     </div>
 
-                    <div class="detail-panel detail-panel--result">
+                    <div class="detail-panel detail-panel--result"
+                        @mouseenter="startMascotHover(resultMascotMessages)"
+                        @mouseleave="stopMascotHover"
+                    >
 
                         <div class="detail-result-icon">
                             🏅
@@ -644,7 +761,10 @@ watch(
                         pour découvrir ou revivre cet événement.
                     </p>
 
-                    <div class="detail-links-grid">
+                    <div class="detail-links-grid"
+                        @mouseenter="startMascotHover(linkMascotMessages)"
+                        @mouseleave="stopMascotHover"
+                    >
 
                         <a
                             v-for="link in validLinks"
@@ -689,7 +809,10 @@ watch(
                         pendant cette aventure !
                     </p>
 
-                    <div class="detail-gallery">
+                    <div class="detail-gallery"
+                        @mouseenter="startMascotHover(galleryMascotMessages)"
+                        @mouseleave="stopMascotHover"
+                    >
 
                         <button
                             v-for="(image, index) in sortedImages"
@@ -703,6 +826,10 @@ watch(
                                         : ''
                                 }`
                             "
+                            @mouseenter.stop="startMascotHover(getImageMascotMessages(index))"
+                            @mouseleave.stop="stopMascotHover"
+                            @focus="startMascotHover(getImageMascotMessages(index))"
+                            @blur="stopMascotHover"
                             @click="openLightbox(index)"
                         >
                             <img
@@ -745,7 +872,10 @@ watch(
                         <h2>Le mot de Couaxia</h2>
                     </div>
 
-                    <div class="detail-personal-message">
+                    <div class="detail-personal-message"
+                        @mouseenter="startMascotHover(personalMascotMessages)"
+                        @mouseleave="stopMascotHover"
+                    >
 
                         <span class="detail-quote-icon">
                             ❝
