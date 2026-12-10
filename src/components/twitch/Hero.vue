@@ -844,7 +844,7 @@ onBeforeUnmount(
             <div class="twitch-hero__image-wrapper">
 
                 <img
-                    src="https://ik.imagekit.io/couaxia/artworks/forme-3/commission_couaxia_pngtransparent.png?updatedAt=1788685704298"
+                    src="https://ik.imagekit.io/couaxia/artworks/forme-3/commission_couaxia_finalartwork.webp?updatedAt=1796922320542"
                     alt="Couaxia et Myo"
                     class="twitch-hero__image"
                 >

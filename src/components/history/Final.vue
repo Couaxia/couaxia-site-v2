@@ -10,7 +10,7 @@ import {
 ========================================================= */
 
 const finalImage =
-    "https://ik.imagekit.io/couaxia/artworks/forme-3/Couaxia_SKEB_Splash_Art.png?updatedAt=1788685705560";
+    "https://ik.imagekit.io/couaxia/artworks/forme-3/IMG_1016_2.webp?updatedAt=1796931198713";
 
 
 /* =========================================================

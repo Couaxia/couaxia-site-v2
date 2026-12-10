@@ -1,35 +1,28 @@
-import ImageKit from "imagekit";
+import ImageKit, { toFile } from "@imagekit/nodejs";
 /* =========================================================
    ENV
 ========================================================= */
-const publicKey = process.env.IMAGEKIT_PUBLIC_KEY;
 const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
-const urlEndpoint = process.env.IMAGEKIT_URL_ENDPOINT;
-if (!publicKey
-    ||
-        !privateKey
-    ||
-        !urlEndpoint) {
-    throw new Error("Variables ImageKit manquantes.");
+if (!privateKey) {
+    throw new Error("Clé privée ImageKit manquante.");
 }
 /* =========================================================
    IMAGEKIT CLIENT
 ========================================================= */
 export const imagekit = new ImageKit({
-    publicKey,
-    privateKey,
-    urlEndpoint
+    privateKey
 });
 /* =========================================================
    UPLOAD TO IMAGEKIT
 ========================================================= */
 export async function uploadToImageKit(options) {
-    const result = await imagekit.upload({
-        file: options.file,
+    const uploadFile = typeof options.file === "string"
+        ? options.file
+        : await toFile(options.file, options.fileName);
+    const result = await imagekit.files.upload({
+        file: uploadFile,
         fileName: options.fileName,
-        folder: options.folder
-            ??
-                "/artworks",
+        folder: options.folder ?? "/artworks",
         useUniqueFileName: true,
         isPrivateFile: false
     });
